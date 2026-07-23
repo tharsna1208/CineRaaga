@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineRaaga</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="home-page">
+
+    <div class="search-card">
+
+        <h1>🎬 CineRaaga</h1>
+
+        <p class="subtitle">
+            Discover Telugu Movies Your Way
+        </p>
+
+        <form action="/recommend" method="POST">
+
+            <label>Recommendation Type</label>
+
+            <select name="recommend_type">
+
+                <option value="movie">Movie</option>
+                <option value="hero">Hero</option>
+                <option value="genre">Genre</option>
+                <option value="mood">Mood</option>
+
+            </select>
+
+            <label>Search</label>
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Enter Movie / Hero / Genre / Mood"
+                required>
+
+            <button type="submit">
+
+                🔍 Recommend
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
