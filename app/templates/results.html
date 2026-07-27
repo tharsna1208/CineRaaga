@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 
-    <title>CineRaaga Results</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineRaaga | Recommendations</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+          href="{{ url_for('static', filename='css/results.css') }}">
 
 </head>
 
@@ -14,46 +17,204 @@
 
 <div class="results-container">
 
-    <h1>🎬 Recommendation Results</h1>
+    <div class="header">
 
-    <h3>
-        {{ recommend_type.title() }} :
-        "{{ search }}"
-    </h3>
+        <h1>🎬 CineRaaga</h1>
+
+        <p class="search-info">
+            Results for
+            <span>"{{ search.title() }}"</span>
+        </p>
+
+    </div>
 
     {% if movies %}
+
+    <div class="movie-grid">
 
         {% for movie in movies %}
 
         <div class="movie-card">
 
-            <h2>{{ movie.movie_name }}</h2>
+            <div class="poster">
 
-            <p><strong>Hero:</strong> {{ movie.hero }}</p>
+                {% if movie.poster_url %}
 
-            <p><strong>Genre:</strong> {{ movie.genre }}</p>
+                <img
+                    src="{{ movie.poster_url }}"
+                    alt="{{ movie.movie_name }}"
+                    class="movie-poster">
 
-            <p><strong>Rating:</strong> ⭐ {{ movie.rating }}</p>
+                {% else %}
 
-            <p>{{ movie.overview }}</p>
+                <div class="poster-placeholder">
+
+                    <div class="poster-icon">
+                        🎬
+                    </div>
+
+                    <p>Poster Coming Soon</p>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            <div class="movie-content">
+
+                <div class="top-row">
+
+                    <h2>{{ movie.movie_name.title() }}</h2>
+
+                    <div class="rating">
+                        ⭐ {{ movie.rating }}
+                    </div>
+
+                </div>
+
+                <div class="hero">
+
+                    <span class="label">Hero</span>
+
+                    <p>{{ movie.hero.title() }}</p>
+
+                </div>
+
+                <div class="genre">
+
+                    <span class="label">Genre</span>
+
+                    <div class="genre-list">
+
+                        {% for genre in movie.genre.split("|") %}
+
+                        <span class="genre-chip">
+
+                            {{ genre.title() }}
+
+                        </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <div class="buttons">
+
+                    <a
+                        href="{{ movie.trailer_url }}"
+                        target="_blank"
+                        class="btn trailer-btn">
+
+                        ▶ Trailer
+
+                    </a>
+
+                    <span class="btn ott-btn">
+
+                        📺 {{ movie.ott_platform }}
+
+                    </span>
+
+                    <button
+                        class="btn info-btn"
+                        onclick="openModal('modal{{ loop.index }}')">
+
+                        ℹ Info
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="modal" id="modal{{ loop.index }}">
+
+            <div class="modal-content">
+
+                <span
+                    class="close-btn"
+                    onclick="closeModal('modal{{ loop.index }}')">
+
+                    &times;
+
+                </span>
+
+                <h2>{{ movie.movie_name.title() }}</h2>
+
+                <p><strong>⭐ Rating:</strong> {{ movie.rating }}</p>
+
+                <p><strong>🎭 Hero:</strong> {{ movie.hero.title() }}</p>
+
+                <p><strong>🎬 Genre:</strong> {{ movie.genre.title() }}</p>
+
+                <p><strong>📺 OTT:</strong> {{ movie.ott_platform }}</p>
+
+                <h3>Overview</h3>
+
+                <p>{{ movie.overview }}</p>
+
+            </div>
 
         </div>
 
         {% endfor %}
 
+    </div>
+
     {% else %}
 
-        <h2>No movies found.</h2>
+    <div class="no-results">
+
+        <h2>No Movies Found</h2>
+
+        <p>Try another movie, hero, genre or mood.</p>
+
+    </div>
 
     {% endif %}
 
-    <br>
+    <div class="bottom-section">
 
-    <a href="/home">
-        <button>⬅ Back</button>
-    </a>
+        <a href="/home" class="back-btn">
+
+            ← Search Again
+
+        </a>
+
+    </div>
 
 </div>
+
+<script>
+
+function openModal(id){
+    document.getElementById(id).style.display="flex";
+}
+
+function closeModal(id){
+    document.getElementById(id).style.display="none";
+}
+
+window.onclick=function(event){
+
+    document.querySelectorAll(".modal").forEach(function(modal){
+
+        if(event.target==modal){
+
+            modal.style.display="none";
+
+        }
+
+    });
+
+}
+
+</script>
 
 </body>
 

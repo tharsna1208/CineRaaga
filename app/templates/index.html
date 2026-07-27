@@ -1,35 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>CineRaaga</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+          href="{{ url_for('static', filename='css/landing.css') }}">
 
 </head>
 
 <body>
 
-<div class="landing-card">
+<div class="overlay"></div>
 
-    <h1>CineRaaga</h1>
+<div class="landing-container">
 
-    <h2>The Rhythm of Telugu Cinema</h2>
+    <div class="landing-card">
 
-    <p>
-        Discover Telugu Movies based on Mood,
-        Hero and Genre.
-    </p>
+        <div class="logo">
 
-    <h3>Crafted by Tharun K</h3>
+            🎬
 
-    <a href="/home" class="btn">
-        Get Started
-    </a>
+        </div>
+
+        <h1>
+
+            CineRaaga
+
+        </h1>
+
+        <h2>
+
+            Discover the World of Telugu Cinema
+
+        </h2>
+
+        <p>
+
+            Find your next favourite Telugu movie using
+            <strong>Movie</strong>,
+            <strong>Hero</strong>,
+            <strong>Genre</strong> and
+            <strong>Mood</strong> based recommendations.
+
+        </p>
+
+        <div class="features">
+
+            <div class="feature">
+
+                🎥
+                <span>350+ Movies</span>
+
+            </div>
+
+            <div class="feature">
+
+                ⭐
+                <span>40+ Heroes</span>
+
+            </div>
+
+            <div class="feature">
+
+                🎭
+                <span>12+ Genres</span>
+
+            </div>
+
+            <div class="feature">
+
+                ❤️
+                <span>100% Telugu</span>
+
+            </div>
+
+        </div>
+
+        <a href="/home" class="btn">
+
+            Explore Movies →
+
+        </a>
+
+        <div class="footer">
+
+            Crafted with ❤️ by <strong>Tharun K</strong>
+
+        </div>
+
+    </div>
 
 </div>
 
 </body>
+
 </html>

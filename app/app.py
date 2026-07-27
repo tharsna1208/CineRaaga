@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session
 
 from app.recommendation.movie_recommender import (
     recommend_by_movie,
@@ -8,6 +8,8 @@ from app.recommendation.movie_recommender import (
 )
 
 app = Flask(__name__)
+
+app.secret_key = "cineraaga_secret_key"
 
 
 @app.route("/")
@@ -23,8 +25,17 @@ def home():
 @app.route("/recommend", methods=["POST"])
 def recommend():
 
-    recommend_type = request.form["recommend_type"]
-    search = request.form["search"]
+    session["recommend_type"] = request.form["recommend_type"]
+    session["search"] = request.form["search"]
+
+    return render_template("loading.html")
+
+
+@app.route("/results")
+def results():
+
+    recommend_type = session.get("recommend_type")
+    search = session.get("search")
 
     if recommend_type == "movie":
         movies = recommend_by_movie(search)

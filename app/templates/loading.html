@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Loading | CineRaaga</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/loading.css') }}">
+
+</head>
+
+<body>
+
+<div class="loading-container">
+
+    <div class="loading-card">
+
+        <div class="movie-icon">
+
+            🎬
+
+        </div>
+
+        <h1>
+
+            CineRaaga
+
+        </h1>
+
+        <h2>
+
+            Finding the Best Telugu Movies...
+
+        </h2>
+
+        <p>
+
+            Please wait while we prepare your personalized recommendations.
+
+        </p>
+
+        <div class="loader">
+
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+        <div class="loading-text">
+
+            Loading Recommendations...
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+setTimeout(function(){
+
+    window.location.href="/results";
+
+},2000);
+
+</script>
+
+</body>
+
+</html>
