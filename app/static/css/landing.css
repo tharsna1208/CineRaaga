@@ -36,7 +36,7 @@ body::before{
 
     linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.88)),
 
-    url("../images/landing_bg.jpeg");
+    url("../images/results_bg.jpeg");
 
     background-size:cover;
 
