@@ -217,6 +217,29 @@ https://your-render-url.onrender.com
 ```
 
 ---
+## 📸 Screenshots
+
+### Landing Page
+
+![Landing Page](assets/landing_page.png)
+
+---
+
+### Home Page
+
+![Home Page](assets/home_page.png)
+
+---
+
+### Results Page
+
+![Results Page](assets/results_page.png)
+
+---
+
+### Movie Information
+
+![Movie Information](assets/movie_info.png)
 
 ## 🎯 Future Improvements
 
