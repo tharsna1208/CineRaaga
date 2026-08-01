@@ -218,18 +218,6 @@ https://your-render-url.onrender.com
 
 ---
 
-## 📸 Screenshots
-
-You can add screenshots here.
-
-- Landing Page
-- Home Page
-- Recommendation Results
-- Voice Search
-- Movie Info Popup
-
----
-
 ## 🎯 Future Improvements
 
 - User Login
@@ -253,7 +241,7 @@ GitHub:
 https://github.com/tharsna1208
 
 LinkedIn:
-(Add your LinkedIn profile)
+https://www.linkedin.com/in/tharunk20408/
 
 ---
 
