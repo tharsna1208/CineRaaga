@@ -2,7 +2,7 @@
 
 ## AI-Powered Telugu Movie & Music Recommendation System
 
-CineRaaga is a machine learning-powered recommendation platform that suggests Telugu movies and songs based on mood, genre, actors, and user preferences.
+CineVerse is a machine learning-powered recommendation platform that suggests Telugu movies and songs based on mood, genre, actors, and user preferences.
 
 ### Features
 - 🎬 Telugu Movie Recommendations
