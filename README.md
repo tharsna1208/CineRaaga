@@ -1,4 +1,4 @@
-# 🎬 CineRaaga
+# 🎬 CineVerse
 
 ## AI-Powered Telugu Movie & Music Recommendation System
 
