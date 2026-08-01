@@ -361,3 +361,101 @@ body::before{
     }
 
 }
+.footer{
+
+    margin-top:70px;
+
+    padding:35px 20px;
+
+    text-align:center;
+
+    border-top:1px solid rgba(255,213,79,.18);
+
+    background:rgba(15,15,15,.45);
+
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+
+}
+
+.footer h3{
+
+    color:#FFD54F;
+
+    font-size:30px;
+
+    margin-bottom:10px;
+
+    font-weight:700;
+
+    text-shadow:0 0 12px rgba(255,213,79,.25);
+
+}
+
+.footer-tagline{
+
+    color:#d6d6d6;
+
+    font-size:18px;
+
+    margin-bottom:15px;
+
+}
+
+.footer-author{
+
+    color:#ffffff;
+
+    font-size:17px;
+
+    margin-bottom:18px;
+
+}
+
+.footer-author strong{
+
+    color:#FFD54F;
+
+}
+
+.footer-links{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:18px;
+
+}
+
+.footer-links a{
+
+    color:#FFD54F;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.footer-links a:hover{
+
+    color:#ffffff;
+
+    text-shadow:0 0 12px #FFD54F;
+
+}
+
+.footer-copy{
+
+    color:#bdbdbd;
+
+    font-size:15px;
+
+}

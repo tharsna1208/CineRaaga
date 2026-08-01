@@ -8,7 +8,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>CineRaaga</title>
+    <title>CineVerse</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/home.css') }}">
@@ -21,7 +21,7 @@
 
     <div class="search-card">
 
-        <h1>🎬 CineRaaga</h1>
+        <h1>🎬 CineVerse</h1>
 
         <p class="subtitle">
 
@@ -29,7 +29,7 @@
 
         </p>
 
-        <form action="/recommend" method="POST">
+        <form action="/recommend" method="POST" id="searchForm">
 
             <label>
 
@@ -89,11 +89,26 @@
 
             </label>
 
-            <input
-                type="text"
-                name="search"
-                placeholder="Enter Movie / Hero / Genre / Mood"
-                required>
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="search"
+                    name="search"
+                    placeholder="Enter Movie / Hero / Genre / Mood"
+                    required>
+
+                <button
+                    type="button"
+                    id="voiceBtn"
+                    class="voice-btn"
+                    title="Voice Search">
+
+                    🎤
+
+                </button>
+
+            </div>
 
             <button type="submit">
 
@@ -175,23 +190,291 @@
 
 <script>
 
-const cards=document.querySelectorAll(".type-card");
+// =========================
+// Recommendation Card Selection
+// =========================
 
-const hidden=document.getElementById("recommend_type");
+const cards = document.querySelectorAll(".type-card");
+const hidden = document.getElementById("recommend_type");
+const searchInput = document.getElementById("search");
+const voiceBtn = document.getElementById("voiceBtn");
+const form = document.getElementById("searchForm");
 
-cards.forEach(card=>{
+cards.forEach(card => {
 
-    card.addEventListener("click",()=>{
+    card.addEventListener("click", () => {
 
-        cards.forEach(c=>c.classList.remove("active"));
+        cards.forEach(c => c.classList.remove("active"));
 
         card.classList.add("active");
 
-        hidden.value=card.dataset.value;
+        hidden.value = card.dataset.value;
 
     });
 
 });
+
+function activateCard(type){
+
+    cards.forEach(card=>{
+
+        card.classList.remove("active");
+
+        if(card.dataset.value===type){
+
+            card.classList.add("active");
+
+        }
+
+    });
+
+}
+
+
+// =========================
+// Voice Search
+// =========================
+
+const SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+if(SpeechRecognition){
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "en-IN";
+
+    recognition.interimResults = false;
+
+    recognition.maxAlternatives = 1;
+
+    recognition.continuous = false;
+
+
+    voiceBtn.addEventListener("click",()=>{
+
+        voiceBtn.classList.add("listening");
+
+        recognition.start();
+
+    });
+
+
+    recognition.onend = ()=>{
+
+        voiceBtn.classList.remove("listening");
+
+    };
+
+
+    recognition.onerror = ()=>{
+
+        voiceBtn.classList.remove("listening");
+
+        alert("Voice recognition failed. Please try again.");
+
+    };
+
+
+    recognition.onresult = function(event){
+
+        let text = event.results[0][0].transcript;
+
+        let speech = text.toLowerCase();
+
+        console.log(speech);
+
+        // =========================
+        // Mood Detection
+        // =========================
+
+        if(speech.includes("happy") ||
+           speech.includes("joy") ||
+           speech.includes("good mood") ||
+           speech.includes("feel happy")){
+
+            activateCard("mood");
+            hidden.value="mood";
+            searchInput.value="happy";
+        }
+
+        else if(speech.includes("sad") ||
+                speech.includes("emotional") ||
+                speech.includes("depressed") ||
+                speech.includes("cry")){
+
+            activateCard("mood");
+            hidden.value="mood";
+            searchInput.value="sad";
+        }
+
+        else if(speech.includes("romantic") ||
+                speech.includes("love")){
+
+            activateCard("mood");
+            hidden.value="mood";
+            searchInput.value="romantic";
+        }
+
+        else if(speech.includes("family")){
+
+            activateCard("mood");
+            hidden.value="mood";
+            searchInput.value="family";
+        }
+
+        else if(speech.includes("motivational") ||
+                speech.includes("motivation")){
+
+            activateCard("mood");
+            hidden.value="mood";
+            searchInput.value="motivational";
+        }
+
+        // =========================
+        // Genre Detection
+        // =========================
+
+        else if(speech.includes("action")){
+
+            activateCard("genre");
+            hidden.value="genre";
+            searchInput.value="action";
+        }
+
+        else if(speech.includes("comedy")){
+
+            activateCard("genre");
+            hidden.value="genre";
+            searchInput.value="comedy";
+        }
+
+        else if(speech.includes("thriller")){
+
+            activateCard("genre");
+            hidden.value="genre";
+            searchInput.value="thriller";
+        }
+
+        else if(speech.includes("crime")){
+
+            activateCard("genre");
+            hidden.value="genre";
+            searchInput.value="crime";
+        }
+
+        else if(speech.includes("drama")){
+
+            activateCard("genre");
+            hidden.value="genre";
+            searchInput.value="drama";
+        }
+
+        else if(speech.includes("fantasy")){
+
+            activateCard("genre");
+            hidden.value="genre";
+            searchInput.value="fantasy";
+        }
+
+        // =========================
+        // Hero Detection
+        // =========================
+
+        else if(speech.includes("mahesh babu")){
+
+            activateCard("hero");
+            hidden.value="hero";
+            searchInput.value="Mahesh Babu";
+        }
+
+        else if(speech.includes("prabhas")){
+
+            activateCard("hero");
+            hidden.value="hero";
+            searchInput.value="Prabhas";
+        }
+
+        else if(speech.includes("allu arjun")){
+
+            activateCard("hero");
+            hidden.value="hero";
+            searchInput.value="Allu Arjun";
+        }
+
+        else if(speech.includes("nani")){
+
+            activateCard("hero");
+            hidden.value="hero";
+            searchInput.value="Nani";
+        }
+
+        else if(speech.includes("ram charan")){
+
+            activateCard("hero");
+            hidden.value="hero";
+            searchInput.value="Ram Charan";
+        }
+
+        else if(speech.includes("ntr") ||
+                speech.includes("junior ntr")){
+
+            activateCard("hero");
+            hidden.value="hero";
+            searchInput.value="Jr NTR";
+        }
+
+        else if(speech.includes("pawan kalyan")){
+
+            activateCard("hero");
+            hidden.value="hero";
+            searchInput.value="Pawan Kalyan";
+        }
+
+        else if(speech.includes("chiranjeevi")){
+
+            activateCard("hero");
+            hidden.value="hero";
+            searchInput.value="Chiranjeevi";
+        }
+
+        else if(speech.includes("vijay devarakonda")){
+
+            activateCard("hero");
+            hidden.value="hero";
+            searchInput.value="Vijay Deverakonda";
+        }
+
+        // =========================
+        // Default Movie Search
+        // =========================
+
+        else{
+
+            activateCard("movie");
+            hidden.value="movie";
+            searchInput.value=text;
+
+        }
+
+        // Auto Search
+
+        setTimeout(()=>{
+
+            form.submit();
+
+        },500);
+
+    };
+
+}
+
+else{
+
+    alert("Your browser does not support Voice Search.");
+
+}
 
 </script>
 
